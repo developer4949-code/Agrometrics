@@ -1,0 +1,32 @@
+{
+  "dataset": {
+    "train_rows": 4586,
+    "test_rows": 983
+  },
+  "metrics": {
+    "decision_tree": {
+      "severity_mae": 0.5703576444484337,
+      "risk_macro_f1": 0.9865046244683894,
+      "velocity_r2": 0.6910888636344668,
+      "inference_latency_ms": 0.24872999997569423
+    },
+    "random_forest": {
+      "severity_mae": 0.22775424860440574,
+      "risk_macro_f1": 0.935130517255135,
+      "velocity_r2": 0.7983720979895498,
+      "inference_latency_ms": 51.282110000011016
+    },
+    "xgboost": {
+      "severity_mae": 0.1736467331647873,
+      "risk_macro_f1": 0.9028906006847184,
+      "velocity_r2": 0.8402217626571655,
+      "inference_latency_ms": 12.888169999996535
+    },
+    "pytorch_multitask": {
+      "severity_mae": 0.48914238810539246,
+      "risk_macro_f1": 0.6901961496003297,
+      "velocity_r2": 0.3207198977470398,
+      "inference_latency_ms": 1.0172199999942677
+    }
+  }
+}

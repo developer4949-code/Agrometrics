@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: agrometrics
+      POSTGRES_USER: agrometrics
+      POSTGRES_PASSWORD: agrometrics
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrometrics -d agrometrics"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ml-service:
+    build:
+      context: .
+      dockerfile: ml-service/Dockerfile
+    environment:
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "5000:5000"
+
+  backend-core:
+    build:
+      context: .
+      dockerfile: backend-core/Dockerfile
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/agrometrics
+      SPRING_DATASOURCE_USERNAME: agrometrics
+      SPRING_DATASOURCE_PASSWORD: agrometrics
+      ML_SERVICE_URL: http://ml-service:5000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
+    ports:
+      - "8080:8080"
+
+  frontend-ui:
+    build:
+      context: .
+      dockerfile: frontend-ui/Dockerfile
+    depends_on:
+      - backend-core
+    ports:
+      - "3000:80"
+
+volumes:
+  postgres-data:
+

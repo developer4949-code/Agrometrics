@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: agrometrics-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/agrometrics}
+    username: ${SPRING_DATASOURCE_USERNAME:agrometrics}
+    password: ${SPRING_DATASOURCE_PASSWORD:agrometrics}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+server:
+  port: ${SERVER_PORT:8080}
+agrometrics:
+  weather-url: ${OPEN_METEO_URL:https://api.open-meteo.com/v1/forecast}
+  ml-url: ${ML_SERVICE_URL:http://localhost:5000}
+

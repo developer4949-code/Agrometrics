@@ -1,0 +1,24 @@
+{
+  "epochs": 3,
+  "train_sequences": 4080,
+  "val_sequences": 984,
+  "best_val_loss": 29.214429142029307,
+  "checkpoint": "D:\\Agrometics\\ml-service\\weights\\agrometrics_lstm.pt",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 215.7350335962632,
+      "val_loss": 492.1349132506828
+    },
+    {
+      "epoch": 2,
+      "train_loss": 38.008361577052696,
+      "val_loss": 165.82822846203317
+    },
+    {
+      "epoch": 3,
+      "train_loss": 29.269682693481446,
+      "val_loss": 29.214429142029307
+    }
+  ]
+}
