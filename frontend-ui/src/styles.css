@@ -2,11 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color-scheme: dark; background: #061612; }
-body { margin: 0; min-width: 320px; background: #061612; }
-.dashboard-main { position: relative; isolation: isolate; background-image: linear-gradient(180deg, rgba(3, 18, 14, .66), rgba(3, 18, 14, .94) 32rem, #061612 78%), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2200&q=85'); background-size: cover; background-position: center top; background-attachment: fixed; }
-.dashboard-main::before { position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 78% 4%, rgba(14, 165, 233, .16), transparent 25rem); content: ''; pointer-events: none; }
+:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color-scheme: dark; background: #0b1714; }
+body { margin: 0; min-width: 320px; background: #0b1714; }
+.site-header { background: rgba(15, 32, 27, .94); box-shadow: 0 12px 32px rgba(0,0,0,.22); backdrop-filter: blur(18px); }
+.site-header .india-stripe { width: 28px; margin: 0; }
+.site-header nav::-webkit-scrollbar { height: 3px; }
+.site-header nav::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(110,231,183,.35); }
+.dashboard-main { position: relative; isolation: isolate; overflow: hidden; background-image: linear-gradient(180deg, rgba(10, 25, 21, .62), rgba(10, 25, 21, .91) 32rem, #0b1714 78%), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2200&q=85'); background-size: cover; background-position: center top; background-attachment: fixed; }
+.dashboard-main::before { position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 78% 4%, rgba(196, 155, 73, .16), transparent 25rem), radial-gradient(circle at 12% 32%, rgba(107, 164, 128, .1), transparent 24rem); content: ''; pointer-events: none; }
+.dashboard-main::after { position: absolute; top: 12rem; right: -8rem; z-index: -1; height: 34rem; width: 38%; background: url('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1200&q=80') center/cover; border-radius: 50% 0 0 50%; content: ''; opacity: .13; filter: saturate(.8); mask-image: linear-gradient(90deg, transparent, #000 35%, transparent); pointer-events: none; }
+.simulation-page { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, rgba(11, 23, 20, .94), #0b1714), url('https://images.unsplash.com/photo-1499529112087-3cb3b73acedb?auto=format&fit=crop&w=2200&q=80') center/cover fixed; }
+.simulation-page::before { position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 85% 10%, rgba(196, 155, 73, .15), transparent 25rem); content: ''; pointer-events: none; }
 .hero-panel { border: 1px solid rgba(255,255,255,.14); background: linear-gradient(110deg, rgba(4, 29, 23, .8), rgba(4, 29, 23, .35)); box-shadow: 0 22px 70px rgba(0,0,0,.2); backdrop-filter: blur(10px); }
+.metric-card { border: 1px solid rgba(255,255,255,.1); border-radius: 1.25rem; background-color: rgba(11,36,30,.82); padding: 1rem 1.1rem; box-shadow: 0 12px 28px rgba(0,0,0,.08); }
 .india-stripe { display: flex; height: 3px; width: 42px; margin-bottom: 1.25rem; overflow: hidden; border-radius: 999px; }
 .india-stripe span { flex: 1; }.india-stripe span:nth-child(1) { background: #f59e0b; }.india-stripe span:nth-child(2) { background: #f8fafc; }.india-stripe span:nth-child(3) { background: #16a34a; }
 .brand-mark { display: grid; height: 3.35rem; width: 3.35rem; place-items: center; overflow: hidden; border: 1px solid rgba(245,158,11,.35); border-radius: .9rem; background: rgba(255,255,255,.96); padding: .18rem; box-shadow: 0 12px 30px rgba(245,158,11,.12); }
@@ -19,3 +27,20 @@ body { margin: 0; min-width: 320px; background: #061612; }
 .field input, .field select { width: 100%; border: 1px solid rgba(148,163,184,.18); border-radius: .75rem; background: rgba(4, 22, 17, .72); padding: .78rem .9rem; color: #f8fafc; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
 .field input:hover, .field select:hover { border-color: rgba(110,231,183,.35); background: rgba(8, 36, 29, .9); }
 .field input:focus, .field select:focus { border-color: rgba(110,231,183,.8); box-shadow: 0 0 0 3px rgba(110,231,183,.1); }
+
+/* A calmer, more tactile palette for the production surface. */
+.min-h-screen { background-color: #0b1714 !important; }
+.dashboard-main [class*="bg-[#0b241e]"], .simulation-page [class*="bg-[#0b241e]"] { background-color: rgba(20, 43, 35, .9) !important; }
+.dashboard-main [class*="bg-[#071a16]"] { background-color: #0b1714 !important; }
+.hero-panel, .simulation-hero { background: linear-gradient(110deg, rgba(21, 48, 39, .9), rgba(21, 48, 39, .56)); border-color: rgba(226, 194, 126, .18); }
+.india-badge { border-color: rgba(226, 194, 126, .3); background: rgba(196, 155, 73, .08); }
+.metric-card { background-color: rgba(20, 43, 35, .9); border-color: rgba(226, 194, 126, .14); }
+.field input, .field select { background: rgba(9, 27, 22, .82); }
+[class*="text-emerald-300"] { color: #9bd5b5 !important; }
+[class*="text-emerald-200"] { color: #b8d9c5 !important; }
+button[class~="bg-emerald-300"] { background-color: #86c9a8 !important; }
+button[class~="bg-emerald-400"] { background-color: #d3a94f !important; }
+[class~="text-[#071a16]"] { color: #14251f !important; }
+.recommended-card { background: rgba(17, 49, 39, .96) !important; border-color: rgba(134, 201, 168, .3) !important; box-shadow: 0 18px 44px rgba(0, 0, 0, .2); }
+.recommended-card span, .recommended-card li { color: #d8e8df; }
+.recommended-card li > span:first-child { color: #e4bd59 !important; font-weight: 700; }
